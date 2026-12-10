@@ -34,3 +34,8 @@ a>span:after {
 .hover-3:hover:before {
     transform: translateX(0);
 }
+
+.hero .hover-3:before,
+.resume .hover-3:before {
+    background: #6fa3f7;
+}
