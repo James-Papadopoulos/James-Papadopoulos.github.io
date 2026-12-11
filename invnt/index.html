@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>James Papadopoulos for INVNT | Selected Works</title>
+    <meta name="robots" content="noindex,nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy:#0C2340;
+            --dark:#1c2230;
+            --cream:#f0eeeb;
+            --blue:#6fa3f7;
+            --red:#ff4b4b;
+            --lead:clamp(1rem,2.2vw,1.2rem);
+        }
+
+        * {
+            box-sizing:border-box;
+            margin:0;
+            padding:0;
+        }
+
+        html {
+            scroll-behavior:smooth;
+            -webkit-text-size-adjust:100%;
+        }
+
+        body {
+            font-family:'Manrope',system-ui,sans-serif;
+            background:var(--dark);
+            color:var(--cream);
+            line-height:1.7;
+            overflow-x:hidden;
+        }
+
+        a {
+            color:inherit;
+            text-decoration:none;
+        }
+
+        .container {
+            max-width:950px;
+            margin:auto;
+            padding:10px 20px;
+        }
+
+
+        /* SIDE DOTS */
+        .dots {
+            position:fixed;
+            right:4px;
+            top:50%;
+            transform:translateY(-50%);
+            z-index:20;
+            display:flex;
+            flex-direction:column;
+            background:rgba(12,35,64,.55);
+            backdrop-filter:blur(6px);
+            border-radius:20px;
+            padding:6px 0;
+        }
+
+        .dots a {
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            width:28px;
+            height:44px;
+        }
+
+        .dots i {
+            width:9px;
+            height:9px;
+            border-radius:50%;
+            border:1.5px solid var(--cream);
+            transition:all .3s;
+        }
+
+        .dots a.on i {
+            background:var(--blue);
+            border-color:var(--blue);
+            transform:scale(1.35);
+        }
+
+
+        /* INTRO */
+        .hero {
+            background:var(--dark);
+            color:var(--cream);
+            padding:3rem 0 2.5rem;
+        }
+
+        .name {
+            font-weight:800;
+            font-size:1rem;
+            letter-spacing:.22em;
+            color:var(--blue);
+            margin-bottom:1.6rem;
+        }
+
+        .hero h1 {
+            font-size:calc(var(--lead) * 2.5);
+            line-height:1.15;
+            font-weight:800;
+            margin-bottom:1.6rem;
+            color:var(--cream);
+        }
+
+        .hero h1 .hero-word {
+            color:var(--red);
+        }
+
+        .hero .lead {
+            font-weight:300;
+            font-size:var(--lead);
+            line-height:1.65;
+            max-width:36em;
+            margin-bottom:2rem;
+        }
+
+        .hero .lead em {
+            font-style:italic;
+            font-weight:600;
+        }
+
+        .hero .lead a {
+            color:var(--blue);
+            font-weight:600;
+            border-bottom:1px solid var(--blue);
+        }
+
+        .hero .lead a:hover {
+            color:var(--cream);
+            border-bottom-color:var(--cream);
+        }
+
+        .btn {
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            min-height:44px;
+            padding:.6em 1.3em;
+            border:1px solid currentColor;
+            border-radius:8px;
+            font-weight:600;
+            font-size:.95rem;
+            line-height:1.2;
+            color:var(--blue);
+            transition:background .3s,color .3s;
+        }
+
+        .btn:hover {
+            background:var(--blue);
+            color:var(--dark);
+        }
+
+        .go {
+            display:flex;
+            flex-direction:column;
+            align-items:flex-start;
+            gap:.6rem;
+            font-weight:600;
+            font-size:1.1rem;
+        }
+
+        .go svg {
+            width:34px;
+            height:34px;
+            color:var(--blue);
+            animation:bob 1.8s ease-in-out infinite;
+        }
+
+        @keyframes bob {
+            0%,100% {
+                transform:translateY(0);
+            }
+            50% {
+                transform:translateY(8px);
+            }
+        }
+
+
+        /* FULL-SCREEN IMAGE */
+        .case {
+            position:relative;
+        }
+
+        .stage {
+            --img:var(--wide);
+            position:sticky;
+            top:0;
+            height:100svh;
+            background:#10141f;
+            z-index:0;
+            overflow:hidden;
+        }
+
+        @media (max-aspect-ratio:1/1) {
+            .stage {
+                --img:var(--tall);
+            }
+        }
+
+        .stage .photo,.stage .shade,.stage .dim {
+            position:absolute;
+            inset:0;
+        }
+
+        .stage .photo {
+            background:var(--img) center/cover no-repeat;
+        }
+
+
+        /* Light overlay. The two numbers are the top and bottom darkness (0 to 1). */
+        .stage .shade {
+            background:linear-gradient(rgba(6,10,20,.06),rgba(6,10,20,.18));
+        }
+
+        .stage .dim {
+            background:#060a14;
+            opacity:var(--dim,0);
+            pointer-events:none;
+        }
+
+
+        /* TITLE: lower-middle of the image. Change bottom:26svh to move it up or down. */
+        .title-bar {
+            position:absolute;
+            left:0;
+            right:0;
+            bottom:26svh;
+            z-index:1;
+            opacity:calc(1 - var(--dim,0) * .9);
+        }
+
+
+        /* Soft dark scrim behind the title. Raise the .80 if it is too faint on a bright photo. */
+        .title-bar::before {
+            content:"";
+            position:absolute;
+            inset:0;
+            background:linear-gradient(90deg,rgba(6,10,20,.80) 0%,rgba(6,10,20,.55) 50%,rgba(6,10,20,0) 100%);
+            -webkit-mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent);
+            mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent);
+        }
+
+        .title-inner {
+            position:relative;
+            max-width:none;
+            margin:0;
+            padding:70px 6vw;
+        }
+
+        .title-bar h2 {
+            font-size:clamp(2rem,5.5vw,3.6rem);
+            line-height:1.05;
+            font-weight:800;
+            letter-spacing:-.02em;
+            color:#fff;
+            text-shadow:0 2px 18px rgba(0,0,0,.45);
+            overflow-wrap:anywhere;
+        }
+
+        .title-bar p {
+            font-size:clamp(1rem,2.6vw,1.4rem);
+            line-height:1.3;
+            font-weight:600;
+            letter-spacing:.1em;
+            text-transform:uppercase;
+            color:#bcd5fb;
+            margin-top:.6rem;
+            text-shadow:0 2px 12px rgba(0,0,0,.45);
+        }
+
+
+        /* PAUSE: the image sits alone this long before the text panel arrives */
+        .hold {
+            height:40svh;
+        }
+
+
+        /* TEXT PANEL */
+        .panel {
+            position:relative;
+            z-index:1;
+            background:var(--dark);
+            color:var(--cream);
+            padding:4.5rem 0;
+            box-shadow:0 -24px 40px rgba(0,0,0,.35);
+        }
+
+        .panel .container {
+            max-width:760px;
+        }
+
+        .block {
+            margin-bottom:2.4rem;
+        }
+
+        .block h3 {
+            font-weight:800;
+            font-size:1.55rem;
+            line-height:1.2;
+            color:var(--blue);
+            margin-bottom:.6rem;
+        }
+
+        .block p {
+            font-weight:300;
+            font-size:1.05rem;
+            margin-bottom:1em;
+        }
+
+        .links {
+            display:flex;
+            flex-wrap:wrap;
+            gap:.8rem;
+        }
+
+
+        /* CLOSING */
+        .outro {
+            background:var(--dark);
+            color:var(--cream);
+            text-align:center;
+            padding:3rem 0;
+            position:relative;
+            z-index:1;
+            border-top:1px solid rgba(240,238,235,.12);
+        }
+
+        .outro p {
+            font-weight:300;
+            margin-bottom:.8rem;
+        }
+
+        .outro a {
+            font-weight:800;
+            color:var(--blue);
+            display:inline-block;
+            padding:10px 4px;
+        }
+
+
+        /* PHONES */
+        @media (max-width:820px) {
+            .block h3 {
+                font-size:1.35rem;
+            }
+            .panel .container,.hero .container {
+                padding-right:38px;
+            }
+            .title-inner {
+                padding-right:44px;
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior:auto;
+            }
+            .stage .dim {
+                display:none;
+            }
+            .title-bar {
+                opacity:1;
+            }
+            .go svg {
+                animation:none;
+            }
+            .hold {
+                display:none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDE DOTS: one per case, in order -->
+    <nav class="dots" aria-label="Case studies">
+        <a href="#case1" aria-label="Case 1: Celonis:NEXT" title="Celonis:NEXT"><i></i></a>
+        <a href="#case2" aria-label="Case 2: Celosphere" title="Celosphere"><i></i></a>
+        <a href="#case3" aria-label="Case 3: HTC Vive at E3" title="HTC Vive at E3"><i></i></a>
+        <a href="#case4" aria-label="Case 4: Charity: water at EMC World" title="Charity: water at EMC World"><i></i></a>
+        <a href="#case5" aria-label="Case 5: Find Detective Red" title="Find Detective Red"><i></i></a>
+        <a href="#case6" aria-label="Case 6: FACE Awards" title="FACE Awards"><i></i></a>
+    </nav>
+
+    <!-- INTRO -->
+    <header class="hero" id="top">
+        <div class="container">
+
+            <div class="name">JAMES PAPADOPOULOS FOR INVNT</div>
+
+            <h1>A quick note on how I think:<br>the attendee is the <span class="hero-word">hero</span>.</h1>
+
+            <p class="lead">The spotlight should be on <em>them</em>, not the logo, the CEO, or the product demo. Over 20 years I have learned that the most effective way to get people to care is to talk about what matters to them. Sounds easy but there are lots of things standing in the way. I wrote and delivered a session about just that to event professionals at CEMA Summit 2026, which you can watch <a href="https://jamespapadopoulos.com/hero" target="_blank" rel="noopener">here</a>.</p>
+
+            <a class="go" href="#case1">
+                <span>With that, let's check out some of my work, shall we?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+            </a>
+
+        </div>
+    </header>
+
+    <!-- ==================================================================
+         CASE 1: Celonis:NEXT
+         Images: img/1_wide.jpg (landscape screens), img/1_tall.jpg (portrait screens)
+         ================================================================== -->
+    <section class="case" id="case1">
+
+        <!-- Full-screen image that locks in place, with the title over a soft dark scrim -->
+        <div class="stage"
+             style="--wide:url('img/1_wide.jpg'); --tall:url('img/1_tall.jpg');"
+             role="img" aria-label="Celonis:NEXT">
+            <div class="photo"></div>
+            <div class="shade"></div>
+            <div class="dim"></div>
+            <div class="title-bar">
+                <div class="title-inner">
+                    <h2>Celonis:NEXT</h2>
+                    <p>Product Launch &amp; Keynote</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause: the image sits alone for a moment so the title can be read before the text arrives. -->
+        <!-- To shorten or lengthen the pause, change the 40svh in the .hold CSS rule. -->
+        <div class="hold"></div>
+
+        <!-- Text panel that slides up over the image. Edit the copy inside each block. -->
+        <div class="panel">
+            <div class="container">
+                <div class="content">
+
+                    <div class="block">
+                        <h3>The Challenge</h3>
+                        <p>Celonis had one big user conference a year. How do you keep customers, prospects, press, and analysts engaged the rest of the time? A mid-cycle product launch livestream.</p>
+                    </div>
+
+                    <div class="block">
+                        <h3>The Creative Concept</h3>
+                        <p>After studying launch livestreams from Apple, Google, and others, I took what worked best and built a Celonis version: presenters in New York, Munich, and San Francisco to show the scale of the org, a simple narrative so people wouldn't tune out, and software demos anyone could follow to show the clear impact of the solution. I named it Celonis:NEXT and pitched the format to leadership for approval.</p>
+                    </div>
+
+                    <div class="block">
+                        <h3>My Role</h3>
+                        <p>I pulled input from the C-suite, product marketing, and brand into one shooting script that put complex technical releases in plain language anyone could follow. I pushed the company's stark look and terse copy toward something warmer and more California. I selected the presenters, directed the shoots, directed the edit with an external agency editor, and coached subject-matter experts into confident on-screen speakers. On World Tour travel, I shot the cold-open footage myself, adding a verité feel at no added cost.</p>
+                    </div>
+
+                    <div class="block">
+                        <h3>The Impact</h3>
+                        <p>A cinematic production on a budget under $200K. More than 5,000 people watched live, and more watched on demand. It earned favorable press and analyst coverage, and North American sales used the broadcast and its clips as a leading conversion asset for almost a year.</p>
+                    </div>
+                    <div class="links">
+                        <a class="btn" href="img/01_CELONIS_NEXT_2024_SCRIPT.pdf" target="_blank" rel="noopener">Read the script</a>
+                        <a class="btn" href="https://vimeo.com/496171816" target="_blank" rel="noopener">Watch the video!</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ==================================================================
+         CASE 2: Celosphere
+         Images: img/2_wide.jpg (landscape screens), img/2_tall.jpg (portrait screens)
+         ================================================================== -->
+    <section class="case" id="case2">
+
+        <!-- Full-screen image that locks in place, with the title over a soft dark scrim -->
+        <div class="stage"
+             style="--wide:url('img/2_wide.jpg'); --tall:url('img/2_tall.jpg');"
+             role="img" aria-label="Celosphere">
+            <div class="photo"></div>
+            <div class="shade"></div>
+            <div class="dim"></div>
+            <div class="title-bar">
+                <div class="title-inner">
+                    <h2>Celosphere</h2>
+                    <p>Celonis Annual User Conference</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause: the image sits alone for a moment so the title can be read before the text arrives. -->
+        <!-- To shorten or lengthen the pause, change the 40svh in the .hold CSS rule. -->
+        <div class="hold"></div>
+
+        <!-- Text panel that slides up over the image. Edit the copy inside each block. -->
+        <div class="panel">
+            <div class="container">
+                <div class="content">
+
+                    <div class="block">
+                        <h3>The Challenge</h3>
+                        <p>Celosphere is the one event each year where Celonis customers, prospects, partners, press, and analysts come together. After explosive growth, the event had to look as mature as the business had become. Further, the CMO chose unconventional venues that included an abandoned rail yard and an airport hangar. No power? No plumbing? No problem!</p>
+                    </div>
+
+                    <div class="block">
+                        <h3>The Creative Concept</h3>
+                        <p>Every Celosphere meant a new, unconventional venue, so each year the space became part of the story. In 2023, that space was an active hangar at Munich Airport, so I made the airport the story. The entrance was styled as an airport check-in. Airport-style announcements called session starts across the venue, and airline safety-style videos with a flight attendant played during load-in to explain the app and the layout. I pitched plenty of off-the-wall ideas and was eventually asked to bring my "MTV sensibility" to the show: fun musical cues, videos timed to the speakers, live remote guests, and more.</p>
+                    </div>
+
+                    <div class="block">
+                        <h3>My Role</h3>
+                        <p>I developed the CEO and CMO keynote narratives and turned the sections from product, content, and the CEO into a show-ready script with lighting, audio, and video cues, then directed those cues as lead showcaller for a crew of 50+. In the hangar, I worked with the technical suppliers and airport staff to maximize the LED, lighting, audio, and seating footprint within the rules of an active hangar, and designed a stage with varied walk-on spots and hidden furniture. I brought in PRG Sync, a content management system secured at cost, so session decks could change up to a minute before a session began. I ran speaker rehearsals in New York and Munich with a live teleprompter operator and rewrote lines on the spot. I led a creative team new to live events and large-format LED. When power and internet failed, I had the tech team dim the venue and close unused breakout rooms so no one noticed, and kept the livestream up on a backup Starlink until the primary systems returned. The same approach carried into the Celonis World Tour, where I developed keynote content and directed the live show around the world, including a reusable modular stage-wall system that kept the brand consistent across venues and cut fabrication costs.</p>
+                    </div>
+
+                    <div class="block">
+                        <h3>The Impact</h3>
+                        <p>3,200 attendees. Over 200 sessions across three days. Zero jargon (almost!). With high repeat attendance, it became one of the company's most important events for pipeline and renewals. Celosphere 2023 won a Silver Drum Award for Spatial Design. With a budget of about $15M, it looked and felt like the company had arrived.</p>
+                    </div>
+                    <div class="links">
+                        <a class="btn" href="https://vimeo.com/1254411440" target="_blank" rel="noopener">See what we turned an aircraft hangar into.</a>
+                        <a class="btn" href="https://youtu.be/W8fkNl4kMdk?si=AVM_D9sy67e8_UAq&amp;t=190" target="_blank" rel="noopener">Watch the Keynote.</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ==================================================================
+         CASE 3: HTC Vive at E3
+         Images: img/3_wide.jpg (landscape screens), img/3_tall.jpg (portrait screens)
+         ================================================================== -->
+    <section class="case" id="case3">
+
+        <!-- Full-screen image that locks in place, with the title over a soft dark scrim -->
+        <div class="stage"
+             style="--wide:url('img/3_wide.jpg'); --tall:url('img/3_tall.jpg');"
+             role="img" aria-label="HTC Vive at E3">
+            <div class="photo"></div>
+            <div class="shade"></div>
+            <div class="dim"></div>
+            <div class="title-bar">
+                <div class="title-inner">
+                    <h2>HTC Vive at E3</h2>
+                    <p>Live Mixed-Reality Demo</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause: the image sits alone for a moment so the title can be read before the text arrives. -->
+        <!-- To shorten or lengthen the pause, change the 40svh in the .hold CSS rule. -->
+        <div class="hold"></div>
+
+        <!-- Text panel that slides up over the image. Edit the copy inside each block. -->
+        <div class="panel">
+            <div class="container">
+                <div class="content">
+
+                    <div class="block">
+                        <h3>The Challenge</h3>
+                        <p>HTC needed a way to show off its Vive VR headset to a crowd, not just one user wearing a headset at a time.</p>
+                    </div>
+
+                    <div class="block">
+                        <h3>The Creative Concept</h3>
+                        <p>I conceived a way to put the player on the spectator screens live, inside the game world: not a person waving their arms in a headset, but the person themselves, composited into the environment in real time. At the end, each player got an animated GIF of their session, and HTC captured their email. The booth had to be built around that, not around a standard demo counter, and the capture had to happen in the moment, with no after-the-fact editing.</p>
+                    </div>
+
+                    <div class="block">
+                        <h3>My Role</h3>
+                        <p>I conceived and produced the demo while at an events agency. HTC wouldn't commit to a full build on the show floor until the idea was proven, so I sold them on pairing broadcast equipment with their VR gear to show attendees how it worked, then proved it with HTC's engineers and programmers. I assembled and led that team through the build.</p>
+                    </div>
+
+                    <div class="block">
+                        <h3>The Impact</h3>
+                        <p>The first-ever live mixed-reality VR demo. Celebrities stopped by, including T-Pain, who talked about the experience on camera, and each player left with a GIF of their own session.</p>
+                    </div>
+                    <div class="links">
+                        <a class="btn" href="https://vimeo.com/1254416646" target="_blank" rel="noopener">Check out how it came together!</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ==================================================================
+         CASE 4: Charity: water at EMC World
+         Images: img/4_wide.jpg (landscape screens), img/4_tall.jpg (portrait screens)
+         ================================================================== -->
+    <section class="case" id="case4">
+
+        <!-- Full-screen image that locks in place, with the title over a soft dark scrim -->
+        <div class="stage"
+             style="--wide:url('img/4_wide.jpg'); --tall:url('img/4_tall.jpg');"
+             role="img" aria-label="Charity: water at EMC World">
+            <div class="photo"></div>
+            <div class="shade"></div>
+            <div class="dim"></div>
+            <div class="title-bar">
+                <div class="title-inner">
+                    <h2>Charity: water at EMC World</h2>
+                    <p>Booth Activation</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause: the image sits alone for a moment so the title can be read before the text arrives. -->
+        <!-- To shorten or lengthen the pause, change the 40svh in the .hold CSS rule. -->
+        <div class="hold"></div>
+
+        <!-- Text panel that slides up over the image. Edit the copy inside each block. -->
+        <div class="panel">
+            <div class="container">
+                <div class="content">
+
+                    <div class="block">
+                        <h3>The Challenge</h3>
+                        <p>EMC wanted a charity presence at a busy tech conference, and charity: water was the chosen partner. The problem was how to make a distant issue feel real in a convention center: in some villages, people walk a long way carrying water because there is none nearby.</p>
+                    </div>
+
+                    <div class="block">
+                        <h3>The Creative Concept</h3>
+                        <p>I built a short "water walk". Attendees carried jugs for a small distance, enough to feel why the walk matters, not a lecture about it. Short documentary pieces I chose played on nearby screens to explain the need for wells. At the end, attendees stepped onto a green screen, picked a background, and left with a printed photo. The photo frame and the lanyard stickers kept the branding classy and mostly text-based, so the booth never felt exploitative toward the communities it was there to help. EMC donated for every participant, and each walk earned a sticker, so people came back.</p>
+                    </div>
+
+                    <div class="block">
+                        <h3>My Role</h3>
+                        <p>I developed the idea and the booth, led the creative, and designed how the photo booth worked, including the tech behind it. I sold the photo booth to both the charity: water team and EMC, working through non-profit rules and combining two very different brands in a way that felt authentic.</p>
+                    </div>
+
+                    <div class="block">
+                        <h3>The Impact</h3>
+                        <p>The activation was so popular that the line ran out the door of the expo hall. Some lanyards were completely covered in stickers. EMC's giving through the activation reached $1M.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ==================================================================
+         CASE 5: Find Detective Red
+         Images: img/5_wide.jpg (landscape screens), img/5_tall.jpg (portrait screens)
+         ================================================================== -->
+    <section class="case" id="case5">
+
+        <!-- Full-screen image that locks in place, with the title over a soft dark scrim -->
+        <div class="stage"
+             style="--wide:url('img/5_wide.jpg'); --tall:url('img/5_tall.jpg');"
+             role="img" aria-label="Find Detective Red">
+            <div class="photo"></div>
+            <div class="shade"></div>
+            <div class="dim"></div>
+            <div class="title-bar">
+                <div class="title-inner">
+                    <h2>Find Detective Red</h2>
+                    <p>LexisNexis Risk Solutions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause: the image sits alone for a moment so the title can be read before the text arrives. -->
+        <!-- To shorten or lengthen the pause, change the 40svh in the .hold CSS rule. -->
+        <div class="hold"></div>
+
+        <!-- Text panel that slides up over the image. Edit the copy inside each block. -->
+        <div class="panel">
+            <div class="container">
+                <div class="content">
+
+                    <div class="block">
+                        <h3>The Challenge</h3>
+                        <p>LexisNexis Risk Solutions needed to stand out at an insurance expo. The audience and the subject, fraud, are not known for being fun... to put it mildly. A standard booth demo would have disappeared on that floor.</p>
+                    </div>
+
+                    <div class="block">
+                        <h3>The Creative Concept</h3>
+                        <p>I pitched two ideas that made the attendee the detective. One was an in-booth game show where people hunted insurance fraud with LexisNexis products, hosted by Max Deductible, a mustached game-show host in a cream suit and red sneakers. The other was Find Detective Red. After a lead-capture step, attendees stepped in front of a green screen and landed inside a custom Where's Waldo-style illustration, printed as "Detective [Their Name]." Before the show, invited guests found a red hat and a note card waiting at their hotel room, which sent them to the booth already in character.</p>
+                    </div>
+
+                    <div class="block">
+                        <h3>My Role</h3>
+                        <p>I conceived and wrote the activations and pitched them to the client alongside several other ideas. They had never done anything like it and were excited to try something new. I worked with designers on the look and with programmers on the back end, and stayed on the floor so the game, the photo, and the hat drop worked as one experience.</p>
+                    </div>
+
+                    <div class="block">
+                        <h3>The Impact</h3>
+                        <p>More than 750 Detective Red photos, each behind a lead-capture step, and a game show that drew hundreds of attendees.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ==================================================================
+         CASE 6: FACE Awards
+         Images: img/6_wide.jpg (landscape screens), img/6_tall.jpg (portrait screens)
+         ================================================================== -->
+    <section class="case" id="case6">
+
+        <!-- Full-screen image that locks in place, with the title over a soft dark scrim -->
+        <div class="stage"
+             style="--wide:url('img/6_wide.jpg'); --tall:url('img/6_tall.jpg');"
+             role="img" aria-label="FACE Awards">
+            <div class="photo"></div>
+            <div class="shade"></div>
+            <div class="dim"></div>
+            <div class="title-bar">
+                <div class="title-inner">
+                    <h2>FACE Awards</h2>
+                    <p>Draft FCB Healthcare Employee Awards Show</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause: the image sits alone for a moment so the title can be read before the text arrives. -->
+        <!-- To shorten or lengthen the pause, change the 40svh in the .hold CSS rule. -->
+        <div class="hold"></div>
+
+        <!-- Text panel that slides up over the image. Edit the copy inside each block. -->
+        <div class="panel">
+            <div class="container">
+                <div class="content">
+
+                    <div class="block">
+                        <h3>The Challenge</h3>
+                        <p>Pharma ad agency Draft FCB Healthcare needed an annual employee event that felt as unique as the agency it was celebrating. Earlier versions were simple nights out, like a rented bowling alley. As the company grew, that stopped being enough. It had to be inclusive, and it had to highlight the incredible creativity of the people in the room.</p>
+                    </div>
+
+                    <div class="block">
+                        <h3>The Creative Concept</h3>
+                        <p>Each year of the FACE Awards got a new theme. I brought a broadcast-TV approach to it, drawing on my years at MTV Networks, and turned it into a produced broadcast: scripted hosts, video packages, live voting, and a called show. Each division of the agency was responsible for one video "sketch," and I worked with them to make it a reality. One year was a battle of the bands, with American Idol-style voting by text and original music from a composer who had worked on the American Music Awards. Another was a '70s game show hosted by Chuck Woolery, with software built with Fremantle. A third was a Hollywood awards night, played by a cast of celebrity impersonators.</p>
+                    </div>
+
+                    <div class="block">
+                        <h3>My Role</h3>
+                        <p>For three years I wrote the host scripts, designed the technical idea for each theme, produced the video packages, and called and directed the live show at Webster Hall and Hammerstein Ballroom. I led the external production teams as well as the agency's internal editorial and video production teams.</p>
+                    </div>
+
+                    <div class="block">
+                        <h3>The Impact</h3>
+                        <p>Almost 1000 employees, and every division on screen. A night people planned for, because it was built to make them feel seen, not just applauded.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- CLOSING -->
+    <div class="outro">
+        <div class="container">
+            <p>You made it to the bottom. Let's talk!</p>
+            <a href="mailto:james@jamespapadopoulos.com">james@jamespapadopoulos.com</a>
+            <p>917-257-8468 &middot; <a href="https://www.linkedin.com/in/jamesapapadopoulos/" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+    </div>
+
+    <!-- SCROLL BEHAVIOR: image dimming and side-dot highlight -->
+    <script>
+
+        const cases = [...document.querySelectorAll('.case')];
+        const dots = [...document.querySelectorAll('.dots a')];
+        let ticking = false;
+
+        function update() {
+            ticking = false;
+            const y = scrollY;
+            let active = -1;
+
+            cases.forEach((c, i) => {
+                const top = c.offsetTop;
+                const stage = c.querySelector('.stage');
+                const hold = c.querySelector('.hold').offsetHeight;
+
+                // 0 while the image is alone, then 0 to 1 as the text panel slides over it
+                const progress = Math.min(1, Math.max(0, (y - top - hold) / stage.offsetHeight));
+
+                // Max dim is 0.7. Change the .7 to make the image darker or lighter.
+                stage.style.setProperty('--dim', (progress * 0.7).toFixed(3));
+
+                if (y + innerHeight * 0.5 >= top && y < top + c.offsetHeight - innerHeight * 0.5) active = i;
+            });
+
+            dots.forEach((d, i) => d.classList.toggle('on', i === active));
+        }
+
+        addEventListener('scroll', () => {
+            if (!ticking) { ticking = true; requestAnimationFrame(update); }
+        }, { passive: true });
+        addEventListener('resize', update);
+        addEventListener('load', update);
+        update();
+    </script>
+
+</body>
+
+</html>
